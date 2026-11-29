@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EasyLandX | Landing pages and apps for the next renaissance</title>
+<style>
+:root{--bg:#FFB81C;--ink:#2B1700;--coral:#FF6B5E;--card:#FFC84A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#F2A900;--card:#FFBB2E}}
+:root[data-theme="dark"]{--bg:#F2A900;--card:#FFBB2E}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;line-height:1.5;overflow-x:hidden}
+.wrap{max-width:1020px;margin:0 auto;padding:56px 28px}
+section{padding:64px 0}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,8vw,5rem)}
+h2{font-size:clamp(1.8rem,5vw,3rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 14px;font-weight:600;max-width:62ch}
+.tag{display:inline-block;background:var(--ink);color:var(--bg);padding:6px 14px;border-radius:99px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+.hl{background:linear-gradient(transparent 62%,var(--coral) 62%)}
+.btn{display:inline-block;background:var(--coral);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:16px 30px;font-size:1.1rem;font-weight:900;text-decoration:none;box-shadow:6px 6px 0 var(--ink);transition:transform .15s,box-shadow .15s;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+@media(max-width:780px){.hero{grid-template-columns:1fr}}
+.sun{width:100%;max-width:420px;margin:0 auto;display:block}
+.rays{transform-origin:200px 200px;animation:spin 40s linear infinite}
+.float{animation:bob 5s ease-in-out infinite}.float2{animation:bob 7s ease-in-out infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:24px;box-shadow:6px 6px 0 var(--coral);transition:transform .2s}
+.card:hover{transform:translateY(-6px) rotate(-.6deg)}
+.card svg{width:56px;height:56px;margin-bottom:10px}
+.card p{font-size:.95rem;margin:0}
+.panel{background:var(--ink);color:var(--bg);border-radius:28px;padding:36px 28px}
+.panel p{max-width:none}
+input[type=range]{width:100%;accent-color:var(--coral);height:30px}
+.bars{display:flex;height:64px;border-radius:14px;overflow:hidden;border:3px solid var(--bg);margin:14px 0}
+.bars div{display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:width .4s;white-space:nowrap;overflow:hidden}
+.b1{background:var(--bg);color:var(--ink)}.b2{background:var(--coral);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px}
+.chip{background:transparent;color:var(--ink);border:3px solid var(--ink);border-radius:99px;padding:9px 20px;font-weight:900;font-family:inherit;font-size:1rem;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--coral)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:20px;animation:pop .45s both}
+.step:nth-child(2){animation-delay:.12s}.step:nth-child(3){animation-delay:.24s}
+.step b{display:inline-block;background:var(--coral);border:2px solid var(--ink);border-radius:99px;padding:2px 12px;font-size:.78rem;text-transform:uppercase;margin-bottom:8px}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}}
+details{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:900;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--coral);background:var(--ink);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex:none}
+details[open] summary::after{content:"\2212"}
+details p{margin:12px 0 0;font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:780px){.two{grid-template-columns:1fr}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+.cta{text-align:center}
+.cta p{margin-left:auto;margin-right:auto}
+footer{border-top:4px solid var(--ink);padding-top:28px;text-align:center;font-size:.95rem}
+footer span{color:var(--ink);background:var(--coral);padding:2px 8px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="hero" style="padding-top:8px">
+  <div>
+    <span class="tag">EasyLandX · Landing pages &amp; apps</span>
+    <h1>Let AI do the drafting. <span class="hl">You</span> bring the human.</h1>
+    <p>EasyLandX builds landing pages and apps for people who want to spend less time on drudgery and more time on what only they can do: caring, connecting, curating and leading.</p>
+    <a class="btn" href="https://easylandx.github.io" target="_blank" rel="noopener">Visit EasyLandX →</a>
+  </div>
+  <svg class="sun" viewBox="0 0 400 400" aria-label="Rising sun illustration">
+    <g class="rays" stroke="#2B1700" stroke-width="6" stroke-linecap="round">
+      <path d="M200 20v40M200 340v40M20 200h40M340 200h40M72 72l28 28M300 300l28 28M328 72l-28 28M100 300l-28 28" />
+      <path d="M118 36l14 36M268 328l14 36M36 282l36-14M328 118l36-14M36 118l36 14M328 282l36 14M282 36l-14 36M132 328l-14 36" stroke="#FF6B5E"/>
+    </g>
+    <circle cx="200" cy="200" r="104" fill="#FF6B5E" stroke="#2B1700" stroke-width="6"/>
+    <rect x="140" y="170" width="120" height="86" rx="10" fill="#FFB81C" stroke="#2B1700" stroke-width="6"/>
+    <path d="M140 192h120" stroke="#2B1700" stroke-width="6"/>
+    <circle cx="154" cy="181" r="4" fill="#2B1700"/><circle cx="168" cy="181" r="4" fill="#2B1700"/>
+    <rect x="156" y="206" width="52" height="10" rx="5" fill="#2B1700"/><rect x="156" y="226" width="84" height="10" rx="5" fill="#FF6B5E"/>
+    <g class="float"><circle cx="70" cy="110" r="18" fill="#FF6B5E" stroke="#2B1700" stroke-width="5"/></g>
+    <g class="float2"><rect x="310" y="290" width="38" height="38" rx="9" fill="#FF6B5E" stroke="#2B1700" stroke-width="5" transform="rotate(14 329 309)"/></g>
+    <g class="float"><path d="M330 90l12 24 26 4-19 18 5 26-24-13-24 13 5-26-19-18 26-4z" fill="#FF6B5E" stroke="#2B1700" stroke-width="4" transform="scale(.7) translate(150 20)"/></g>
+  </svg>
+</section>
+
+<section class="reveal">
+  <span class="tag">The big idea</span>
+  <h2>A renaissance, not a replacement.</h2>
+  <p>Past revolutions automated muscle. AI automates cognitive drudgery such as summarizing, drafting, coding and analyzing. When intelligence gets cheap, the bottleneck moves from execution to imagination and taste. That is the lens we use for every page and app we make.</p>
+  <div class="grid" style="margin-top:28px">
+    <div class="card"><svg viewBox="0 0 56 56" fill="none" stroke="#2B1700" stroke-width="4"><circle cx="28" cy="28" r="22" fill="#FF6B5E"/><path d="M16 30l8 8 16-20" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Cognitive leverage</h3><p>Pages and apps that once took weeks of grunt work now start as a strong first draft in minutes.</p></div>
+    <div class="card"><svg viewBox="0 0 56 56" fill="none" stroke="#2B1700" stroke-width="4"><path d="M28 48C10 36 8 20 18 14c6-3 10 0 10 5 0-5 4-8 10-5 10 6 8 22-10 34z" fill="#FF6B5E" stroke-linejoin="round"/></svg><h3>Human connection</h3><p>As automated content floods the web, a real voice, face and community become the luxury.</p></div>
+    <div class="card"><svg viewBox="0 0 56 56" fill="none" stroke="#2B1700" stroke-width="4"><path d="M6 44h44M12 44V26h8v18M24 44V14h8v30M36 44V32h8v12" fill="#FF6B5E" stroke-linejoin="round"/></svg><h3>Equal access</h3><p>A great web presence used to cost a fortune. Now small studios and solo creators can compete.</p></div>
+    <div class="card"><svg viewBox="0 0 56 56" fill="none" stroke="#2B1700" stroke-width="4"><path d="M28 6l6 14 15 2-11 10 3 15-13-8-13 8 3-15L7 22l15-2z" fill="#FF6B5E" stroke-linejoin="round"/></svg><h3>Taste wins</h3><p>Asking the right questions matters more than memorizing answers. Your taste is the product.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="panel">
+    <span class="tag" style="background:var(--bg);color:var(--ink)">Interactive 1</span>
+    <h2>Move your week from survival to self-actualization.</h2>
+    <p>Slide to hand more repetitive work to AI and watch where your hours go.</p>
+    <label for="lev" style="display:block;margin-top:10px">Share of drudgery handled by AI: <span id="levv" style="color:var(--coral)">40%</span></label>
+    <input id="lev" type="range" min="0" max="90" value="40">
+    <div class="bars"><div class="b1" id="bd">Drudgery 60%</div><div class="b2" id="bh">Human work 40%</div></div>
+    <p id="levmsg" style="margin:0"></p>
+  </div>
+</section>
+
+<section class="reveal">
+  <span class="tag">Interactive 2</span>
+  <h2>Build your <span class="hl">human-in-the-loop</span> plan.</h2>
+  <p>AI drafts. You judge. Pick who you are and see how your landing page or app splits the work.</p>
+  <div class="chips" id="chips" role="group" aria-label="Choose your kind of business"></div>
+  <div class="steps" id="steps"></div>
+</section>
+
+<section class="reveal">
+  <span class="tag">Framework</span>
+  <h2>How we apply the renaissance.</h2>
+  <div class="two">
+    <div>
+      <h3>For organizations and leaders</h3>
+      <details open><summary>Human-in-the-loop, not out of the loop</summary><p>AI handles first drafts, data triage and routine flows. Humans keep final judgment, empathy and accountability. Your page is built around outcomes and human touchpoints, not hours at a keyboard.</p></details>
+      <details><summary>Democratize experimentation</summary><p>Don’t lock AI inside one committee. Give every team a safe sandbox, and reward people for sharing prompts, workflows and time-saving discoveries openly.</p></details>
+      <details><summary>Invest in soft skills and trust</summary><p>Communication, ethical reasoning and collaboration become the guardrails when execution speeds up. Psychological safety prevents costly mistakes.</p></details>
+      <details><summary>Compete on authenticity and community</summary><p>Competitors can copy features and copy in minutes. They cannot copy your community, your customer trust or your unmistakable voice.</p></details>
+    </div>
+    <div>
+      <h3>For individuals</h3>
+      <details open><summary>Become an AI orchestrator</summary><p>Treat AI as a tireless team of junior analysts, editors and researchers. Break goals into clear instructions, critique the output and iterate fast.</p></details>
+      <details><summary>Double down on human traits</summary><p>Deep domain taste, storytelling, mentorship and in-person relationships are where lived experience stays unmatched.</p></details>
+      <details><summary>Practice continuous unlearning</summary><p>Detach your identity from specific tools or job descriptions. Test a new capability monthly and drop workflows that no longer serve you.</p></details>
+      <details><summary>Don’t let fear stall progress</summary><p>Real risks deserve responsible, iterative deployment with adaptable governance. Paralysis from dystopian stories forfeits gains in medicine, climate and education.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="reveal cta">
+  <svg viewBox="0 0 300 120" width="260" aria-hidden="true"><path d="M10 110a140 140 0 0 1 280 0" fill="#FF6B5E" stroke="#2B1700" stroke-width="6"/><path d="M50 110a100 100 0 0 1 200 0" fill="#FFB81C" stroke="#2B1700" stroke-width="6"/><path d="M90 110a60 60 0 0 1 120 0" fill="#FF6B5E" stroke="#2B1700" stroke-width="6"/></svg>
+  <h2>Your next landing page or app starts here.</h2>
+  <p>Bring the voice, the taste and the community. We help with the rest.</p>
+  <a class="btn" href="https://easylandx.github.io" target="_blank" rel="noopener">EasyLandX →</a>
+</section>
+
+<footer>Inspired by <span>The Next Renaissance: AI and the Expansion of Human Potential</span> by Zack Kass.</footer>
+</div>
+
+<script>
+var lev=document.getElementById('lev');
+function upd(){var v=+lev.value;document.getElementById('levv').textContent=v+'%';
+var d=100-v;var bd=document.getElementById('bd'),bh=document.getElementById('bh');
+bd.style.width=d+'%';bh.style.width=v+'%';bd.textContent=d>12?'Drudgery '+d+'%':'';bh.textContent=v>12?'Human work '+v+'%':'';
+var m=v<25?'Still buried in admin. Start small by letting AI draft your first version.':v<55?'Breathing room appears. Use it to talk to customers and sharpen your offer.':v<80?'Now you are curating, caring and leading. This is the renaissance.':'Execution is nearly automatic. Your imagination and taste are the whole job.';
+document.getElementById('levmsg').textContent=m}
+lev.addEventListener('input',upd);
+var P={
+'Studio or clinic':['Drafts the page copy, service sections and booking flow.','Chooses the photos, the promise and the tone that feel like you.','Greet every client personally and let real reviews and stories lead.'],
+'Shop or brand':['Drafts product pages, descriptions and layouts.','Curates what goes in, what stays out and what the brand stands for.','Build a community with events, replies and an unmistakable voice.'],
+'Creator or coach':['Drafts your landing page, lead form and app screens.','Decides the message, the method and the ethics behind your work.','Mentor people directly and share lived stories no machine owns.'],
+'Local business':['Drafts a fast mobile page with hours, map and WhatsApp.','Judges what neighbors need and what your place is known for.','Welcome people in person and turn regulars into advocates.']};
+var chips=document.getElementById('chips'),steps=document.getElementById('steps');
+function show(k){[].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c.textContent===k)});
+var L=['AI drafts','You decide','Human touch'];steps.innerHTML='';
+P[k].forEach(function(t,i){var d=document.createElement('div');d.className='step';d.innerHTML='<b>'+L[i]+'</b><p style="margin:0">'+t+'</p>';steps.appendChild(d)})}
+Object.keys(P).forEach(function(k){var b=document.createElement('button');b.className='chip';b.textContent=k;b.onclick=function(){show(k)};chips.appendChild(b)});
+show('Studio or clinic');upd();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
