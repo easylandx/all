@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>easylandx — Keep the Engine Running</title>
+<style>
+:root{--y:#FFE135;--c:#B3122D;--ink:#B3122D;--soft:rgba(179,18,45,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--y:#FFE135;--c:#B3122D}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--y);color:var(--c);font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:18px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(24px,5vw)}
+h1,h2,h3{font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,8vw,5.2rem)}
+h2{font-size:clamp(1.8rem,5vw,3rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 14px;max-width:62ch}
+section{padding:72px 0;border-top:4px solid var(--c)}
+.btn{display:inline-block;background:var(--c);color:var(--y);border:3px solid var(--c);padding:14px 26px;font:700 1rem Arial,sans-serif;text-decoration:none;cursor:pointer;border-radius:999px;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg);background:var(--y);color:var(--c)}
+.btn.ghost{background:transparent;color:var(--c)}
+.btn.ghost:hover{background:var(--c);color:var(--y)}
+:focus-visible{outline:4px solid var(--c);outline-offset:3px}
+nav{position:sticky;top:0;z-index:10;background:var(--y);border-bottom:4px solid var(--c)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:10px;padding-bottom:10px;gap:12px}
+nav b{font:900 1.2rem Arial,sans-serif}
+/* hero */
+.hero{position:relative;overflow:hidden;border-top:0;padding:64px 0 0}
+.curtain{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,var(--c) 0 26px,#8f0e24 26px 34px);z-index:0;opacity:.95;animation:open 2.2s .3s cubic-bezier(.7,0,.2,1) forwards}
+.curtain.l{left:0;transform-origin:left}.curtain.r{right:0;transform-origin:right}
+@keyframes open{to{transform:scaleX(.07)}}
+.hero .wrap{position:relative;z-index:1}
+.hero .tag{display:inline-block;border:3px solid var(--c);padding:4px 14px;border-radius:999px;font:700 .9rem Arial,sans-serif;margin-bottom:20px;background:var(--y)}
+.spot{position:absolute;right:-60px;top:-40px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);z-index:0;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(-80px)}}
+.hero-art{display:block;width:100%;max-width:760px;margin:30px auto 0}
+.run{animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+/* ignition */
+.card{border:4px solid var(--c);border-radius:24px;padding:28px;background:rgba(255,255,255,.28)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.gear{transform-box:fill-box;transform-origin:center}
+.on .gear.a{animation:spin 3s linear infinite}.on .gear.b{animation:spin 3s linear infinite reverse}
+.on .piston{animation:pump .5s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pump{to{transform:translateY(22px)}}
+.meter{height:22px;border:3px solid var(--c);border-radius:99px;overflow:hidden;margin:12px 0}
+.meter i{display:block;height:100%;width:100%;background:var(--c);transition:width 2.5s linear}
+.off .meter i{width:0}
+.say{font:700 1.1rem Arial,sans-serif;min-height:1.6em}
+/* bag */
+.bag-list{list-style:none;padding:0;margin:16px 0}
+.bag-list li{margin-bottom:10px}
+.bag-list button{width:100%;text-align:left;font:700 1rem Arial,sans-serif;color:var(--c);background:transparent;border:3px solid var(--c);border-radius:14px;padding:12px 16px;cursor:pointer;transition:background .2s,color .2s}
+.bag-list button[aria-pressed="true"]{background:var(--c);color:var(--y)}
+.bagsvg .item{opacity:0;transform:translateY(-18px);transition:all .4s}
+.bagsvg .item.in{opacity:1;transform:none}
+/* lessons */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.tabs button{font:700 .95rem Arial,sans-serif;border:3px solid var(--c);background:transparent;color:var(--c);padding:10px 18px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--c);color:var(--y)}
+.panel{display:none}.panel.show{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.biz{border-left:8px solid var(--c);padding-left:16px;font-weight:700}
+.marq{overflow:hidden;border-top:4px solid var(--c);border-bottom:4px solid var(--c);background:var(--c);color:var(--y);white-space:nowrap;font:900 1.3rem Arial,sans-serif;padding:12px 0}
+.marq span{display:inline-block;padding-left:100%;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.leaf{animation:float 4s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-10px) rotate(4deg)}}
+footer{background:var(--c);color:var(--y);padding:56px 0;text-align:center}
+footer p{margin-left:auto;margin-right:auto}
+footer .btn{background:var(--y);color:var(--c);border-color:var(--y)}
+footer .btn:hover{background:var(--c);color:var(--y)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.curtain{transform:scaleX(.07)}.marq span{padding-left:0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>easylandx</b><a class="btn" href="https://easylandx.github.io" target="_blank" rel="noopener">Visit easylandx</a></div></nav>
+
+<header class="hero">
+<div class="curtain l"></div><div class="curtain r"></div><div class="spot"></div>
+<div class="wrap">
+<span class="tag">Landing pages &amp; apps, built one by one</span>
+<h1>Keep the keys in the ignition.</h1>
+<p>A good website is never finished and never idle. easylandx crafts custom landing pages and apps for small businesses, and keeps them working, learning and converting long after launch.</p>
+<a class="btn" href="#engine">Turn the key</a> <a class="btn ghost" href="#bag">Pack your bag</a>
+<svg class="hero-art" viewBox="0 0 760 240" role="img" aria-label="A stage with a running figure heading for the exit door, a packed bag by the door">
+<rect x="0" y="200" width="760" height="40" fill="#B3122D"/>
+<path d="M0 200 H760" stroke="#FFE135" stroke-width="4" stroke-dasharray="12 12" class="run"/>
+<rect x="590" y="60" width="90" height="140" rx="6" fill="none" stroke="#B3122D" stroke-width="6"/>
+<circle cx="662" cy="132" r="5" fill="#B3122D"/>
+<text x="635" y="48" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#B3122D">EXIT</text>
+<rect x="520" y="160" width="46" height="40" rx="8" fill="#B3122D"/><path d="M531 160 q12 -22 24 0" fill="none" stroke="#B3122D" stroke-width="5"/>
+<g stroke="#B3122D" stroke-width="8" stroke-linecap="round" fill="none"><circle cx="250" cy="70" r="16" fill="#B3122D"/><path d="M250 88 L270 140 M270 140 L320 120 M270 140 L240 195 M262 105 L215 118 M262 105 L300 95"/></g>
+<g fill="#B3122D"><circle cx="120" cy="190" r="5"><animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></circle><circle cx="90" cy="190" r="4"/><circle cx="64" cy="190" r="3"/></g>
+</svg>
+</div>
+</header>
+
+<section id="engine"><div class="wrap">
+<h2>Stopping is the real risk.</h2>
+<p>Dame Judi Dench puts it simply: take the keys out of the ignition and the car will conk out. A page that is launched and left alone does the same. Try it.</p>
+<div class="grid">
+<div class="card on" id="eng">
+<svg viewBox="0 0 300 220" width="100%" role="img" aria-label="Animated engine with turning gears and pumping pistons">
+<rect x="40" y="30" width="220" height="150" rx="14" fill="none" stroke="#B3122D" stroke-width="6"/>
+<g class="piston"><rect x="70" y="50" width="30" height="50" fill="#B3122D"/></g>
+<g class="piston" style="animation-delay:.15s"><rect x="135" y="50" width="30" height="50" fill="#B3122D"/></g>
+<g class="piston" style="animation-delay:.3s"><rect x="200" y="50" width="30" height="50" fill="#B3122D"/></g>
+<g class="gear a"><circle cx="100" cy="150" r="24" fill="none" stroke="#B3122D" stroke-width="8" stroke-dasharray="8 6"/><circle cx="100" cy="150" r="5" fill="#B3122D"/></g>
+<g class="gear b"><circle cx="160" cy="150" r="24" fill="none" stroke="#B3122D" stroke-width="8" stroke-dasharray="8 6"/><circle cx="160" cy="150" r="5" fill="#B3122D"/></g>
+<g class="gear a"><circle cx="220" cy="150" r="18" fill="none" stroke="#B3122D" stroke-width="8" stroke-dasharray="6 5"/></g>
+</svg>
+</div>
+<div class="card">
+<h3>Your site's engine</h3>
+<div class="meter"><i></i></div>
+<div class="say" id="say" aria-live="polite">Engine running. Visitors are being turned into customers.</div>
+<p>Engagement fades when nobody tends the page. Fresh offers, quick fixes and small experiments keep it alive.</p>
+<button class="btn" id="key" aria-pressed="true">Take out the key</button>
+</div>
+</div>
+</div></section>
+
+<div class="marq" aria-hidden="true"><span>Stay curious &nbsp;•&nbsp; Stay humble &nbsp;•&nbsp; Stay ready &nbsp;•&nbsp; Stay in motion &nbsp;•&nbsp; Stay curious &nbsp;•&nbsp; Stay humble &nbsp;•&nbsp; Stay ready &nbsp;•&nbsp; Stay in motion</span></div>
+
+<section id="bag"><div class="wrap">
+<h2>The bag by the door.</h2>
+<p>Dench has always left her bag by the rehearsal room door, ready to bolt from stage fright. Nerves never fully leave, and that is fine. Being prepared means you can feel them and still walk on stage. Pack your launch bag below.</p>
+<div class="grid">
+<div class="card">
+<svg class="bagsvg" viewBox="0 0 300 240" width="100%" role="img" aria-label="A bag that fills as you tick items">
+<rect x="20" y="200" width="260" height="14" fill="#B3122D"/>
+<g class="item" id="i0"><rect x="100" y="70" width="100" height="14" rx="4" fill="#B3122D"/></g>
+<g class="item" id="i1"><circle cx="150" cy="60" r="16" fill="none" stroke="#B3122D" stroke-width="6"/></g>
+<g class="item" id="i2"><path d="M120 50 l12 -22 l12 22 l12 -22 l12 22 z" fill="#B3122D"/></g>
+<g class="item" id="i3"><rect x="188" y="40" width="28" height="22" rx="4" fill="none" stroke="#B3122D" stroke-width="6"/></g>
+<path d="M60 100 H240 L255 200 H45 Z" fill="#B3122D"/>
+<path d="M105 100 q45 -70 90 0" fill="none" stroke="#B3122D" stroke-width="9"/>
+<text x="150" y="162" text-anchor="middle" font-family="Arial Black" font-size="16" fill="#FFE135" id="bt">0 of 4 packed</text>
+</svg>
+</div>
+<div class="card">
+<ul class="bag-list">
+<li><button aria-pressed="false" data-i="0">A clear message that says what you do</button></li>
+<li><button aria-pressed="false" data-i="1">One bold button visitors can't miss</button></li>
+<li><button aria-pressed="false" data-i="2">A page that works on every phone</button></li>
+<li><button aria-pressed="false" data-i="3">A direct line: call, WhatsApp or email</button></li>
+</ul>
+<div class="say" id="bsay" aria-live="polite">Tap each item to pack it.</div>
+</div>
+</div>
+</div></section>
+
+<section id="lessons"><div class="wrap">
+<h2>Lessons from the stage, applied to your business.</h2>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-p="0">Adapt</button>
+<button role="tab" aria-selected="false" data-p="1">Laugh</button>
+<button role="tab" aria-selected="false" data-p="2">Connect</button>
+<button role="tab" aria-selected="false" data-p="3">Talk it through</button>
+<button role="tab" aria-selected="false" data-p="4">Don't go quietly</button>
+<button role="tab" aria-selected="false" data-p="5">Stay humble</button>
+</div>
+<div class="card">
+<div class="panel show"><h3>Adapt when the method fails.</h3><p>When her eyesight faded, Dench didn't quit. She changed how she learns lines. Her goal stayed the same and her process moved.</p><p class="biz">At easylandx: if a page isn't converting, we rework the layout, copy and call to action until it does. The goal stays and the method flexes.</p></div>
+<div class="panel"><h3>Mischief keeps the spirit buoyant.</h3><p>Through grief and the indignities of ageing, humor and pranks became survival tools. Laughter keeps things light when life gets heavy.</p><p class="biz">At easylandx: your brand can have a personality. Warm, funny and human pages are remembered, shared and trusted.</p></div>
+<div class="panel"><h3>Deep connections carry you.</h3><p>The richness of her life comes from family, colleagues and lifelong friends. Those bonds give resilience in the face of loss.</p><p class="biz">At easylandx: every page is built around a relationship. WhatsApp buttons, booking and reviews put real people one tap away.</p></div>
+<div class="panel"><h3>Reflect through conversation.</h3><p>The book is a free-flowing dialogue with her friend Brendan O'Hea, not a stiff chronology. Talking with someone you trust crystallizes meaning.</p><p class="biz">At easylandx: we start with a conversation about your business, your customers and your story, then craft the page individually, never from a template.</p></div>
+<div class="panel"><h3>Refuse to go quietly.</h3><p>Retirement is not a mandate to do nothing. Guard your curiosity, engage with the world and keep learning.</p><p class="biz">At easylandx: small businesses deserve to be loud online. A bold page lets a local shop stand beside the big names.</p></div>
+<div class="panel"><h3>Reject the pomp.</h3><p>Seven decades of acclaim, yet Dench calls herself a working actor who has stayed employed. Her ego stays grounded through humor.</p><p class="biz">At easylandx: no jargon, no inflated promises. Plain words, honest prices and pages that do a working job.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>A garden of absent friends.</h2>
+<div class="grid">
+<div>
+<p>Dench plants trees in memory of those she has lost, turning grief into something that grows. Nature, memory and love sit side by side in her garden.</p>
+<p>Great brands do something similar. They honor where they came from: the family recipe, the founder's craft, the neighborhood that believed in them. We put that story at the heart of the page.</p>
+<a class="btn" href="https://easylandx.github.io" target="_blank" rel="noopener">See easylandx work</a>
+</div>
+<svg viewBox="0 0 300 240" width="100%" role="img" aria-label="Illustration of three growing trees">
+<path d="M0 220 H300" stroke="#B3122D" stroke-width="6"/>
+<g class="leaf"><rect x="70" y="140" width="10" height="80" fill="#B3122D"/><circle cx="75" cy="120" r="38" fill="#B3122D"/></g>
+<g class="leaf" style="animation-delay:.8s"><rect x="145" y="110" width="12" height="110" fill="#B3122D"/><circle cx="151" cy="85" r="50" fill="none" stroke="#B3122D" stroke-width="8"/></g>
+<g class="leaf" style="animation-delay:1.6s"><rect x="225" y="150" width="9" height="70" fill="#B3122D"/><circle cx="230" cy="132" r="30" fill="#B3122D"/></g>
+</svg>
+</div>
+</div></section>
+
+<footer>
+<div class="wrap">
+<h2>Is it too late to make a run for it?</h2>
+<p>Not at all. Your bag is packed. Let's build the page or app that opens your next act.</p>
+<a class="btn" href="https://easylandx.github.io" target="_blank" rel="noopener">Go to easylandx</a>
+<p style="margin-top:36px;font-size:.95rem">Inspired by <i>Is It Too Late to Make a Run for It?</i> by Judi Dench, with Brendan O'Hea.</p>
+</div>
+</footer>
+
+<script>
+const eng=document.getElementById('eng'),key=document.getElementById('key'),say=document.getElementById('say'),card=eng.nextElementSibling;
+key.addEventListener('click',()=>{
+  const on=eng.classList.toggle('on');eng.classList.toggle('off',!on);card.classList.toggle('off',!on);
+  key.setAttribute('aria-pressed',on);
+  key.textContent=on?'Take out the key':'Put the key back in';
+  say.textContent=on?'Engine running. Visitors are being turned into customers.':'Conk. The page has gone quiet, and so have the leads.';
+});
+const bt=document.getElementById('bt'),bs=document.getElementById('bsay');let n=0;
+document.querySelectorAll('.bag-list button').forEach(b=>b.addEventListener('click',()=>{
+  const p=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',!p);
+  document.getElementById('i'+b.dataset.i).classList.toggle('in',!p);
+  n+=p?-1:1;bt.textContent=n+' of 4 packed';
+  bs.textContent=n===4?'Bag packed. You are ready for opening night.':'Tap each item to pack it.';
+}));
+const tabs=document.querySelectorAll('.tabs button'),panels=document.querySelectorAll('.panel');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.setAttribute('aria-selected','false'));t.setAttribute('aria-selected','true');
+  panels.forEach(p=>p.classList.remove('show'));panels[t.dataset.p].classList.add('show');
+}));
+</script>
+</body>
+</html>
