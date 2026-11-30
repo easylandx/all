@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>easylandx – Landing pages and apps with a human heart</title>
+<style>
+:root{--y:#FFC81E;--y2:#FFD54A;--y3:#FFE184;--t:#0B7A8A;--td:#064B57;--pad:clamp(22px,6vw,84px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--y);color:var(--td);font-family:Georgia,"Times New Roman",serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.sans,button,.btn{font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif}
+h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.02;margin:0 0 20px;font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.1;margin:0 0 16px;font-weight:900}
+h3{margin:0 0 8px;font-size:1.2rem}
+p{margin:0 0 14px;max-width:62ch}
+section{padding:clamp(56px,9vw,110px) var(--pad)}
+.wrap{max-width:1100px;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px var(--pad);background:var(--y);border-bottom:3px solid var(--t)}
+nav b{font-family:"Trebuchet MS",sans-serif;font-size:1.3rem;font-weight:900}
+nav b span{color:var(--t)}
+.btn{display:inline-block;background:var(--t);color:var(--y3);border:3px solid var(--t);padding:12px 24px;border-radius:999px;font-weight:900;font-size:1rem;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover,.btn:focus-visible{background:var(--y);color:var(--t);transform:translateY(-3px)}
+.btn.ghost{background:transparent;color:var(--t)}
+.btn.ghost:hover{background:var(--t);color:var(--y3)}
+:focus-visible{outline:4px solid var(--td);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;min-height:82vh}
+.hero p{font-size:1.2rem}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.art{width:100%;max-width:460px;justify-self:center}
+.spin{transform-origin:250px 250px;animation:spin 40s linear infinite}
+.spin2{transform-origin:250px 250px;animation:spin 24s linear infinite reverse}
+.bob{animation:bob 4s ease-in-out infinite}
+.bob2{animation:bob 5.5s ease-in-out infinite .8s}
+.pulse{transform-origin:250px 250px;animation:pulse 3.5s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-14px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.band{background:var(--y2)}
+.band2{background:var(--y3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:28px}
+.card{background:var(--y3);border:3px solid var(--t);border-radius:26px;padding:26px}
+.band2 .card{background:var(--y)}
+.card svg{width:64px;height:64px;margin-bottom:10px}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-top:30px}
+.orbit{position:relative;width:min(100%,430px);aspect-ratio:1;margin:0 auto}
+.orbit svg.ring{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--t);background:var(--y);color:var(--td);font-weight:900;font-size:1.2rem;cursor:pointer;transition:transform .25s,background .25s,color .25s}
+.node:hover{transform:translate(-50%,-50%) scale(1.15)}
+.node[aria-selected=true]{background:var(--t);color:var(--y3);transform:translate(-50%,-50%) scale(1.25)}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36%;text-align:center;font-family:"Trebuchet MS",sans-serif;font-weight:900;font-size:clamp(.8rem,2.4vw,1.1rem);line-height:1.2}
+.panel{background:var(--y3);border:3px solid var(--t);border-radius:28px;padding:28px;min-height:420px}
+.panel .ico{width:84px;height:84px;margin-bottom:6px}
+.panel.swap{animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.tag{display:inline-block;background:var(--t);color:var(--y3);border-radius:999px;padding:3px 14px;font:900 .8rem "Trebuchet MS",sans-serif;margin-bottom:8px}
+.panel h3{font-size:1.7rem}
+.panel dl{margin:14px 0 0}
+.panel dt{font:900 .95rem "Trebuchet MS",sans-serif;color:var(--t);margin-top:12px}
+.panel dd{margin:2px 0 0}
+.check{display:grid;grid-template-columns:200px 1fr;gap:34px;align-items:center;margin-top:28px}
+.ringbox{position:relative;width:200px;height:200px;margin:0 auto}
+.ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringbox .pc{position:absolute;inset:0;display:grid;place-items:center;font:900 2.4rem "Trebuchet MS",sans-serif}
+#prog{transition:stroke-dashoffset .6s cubic-bezier(.3,1.4,.5,1)}
+.list label{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;margin-bottom:10px;border:3px solid var(--t);border-radius:18px;background:var(--y);cursor:pointer;transition:background .2s}
+.list label:hover{background:var(--y3)}
+.list input{appearance:none;flex:none;width:28px;height:28px;border:3px solid var(--t);border-radius:50%;background:var(--y);margin-top:2px;cursor:pointer;transition:.25s}
+.list input:checked{background:var(--t);box-shadow:inset 0 0 0 5px var(--y3);transform:scale(1.15)}
+.list input:focus-visible{outline:4px solid var(--td);outline-offset:3px}
+#verdict{font:900 1.3rem "Trebuchet MS",sans-serif;margin-top:18px;min-height:2.6em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:28px}
+.cta{text-align:center}
+.cta p{margin-left:auto;margin-right:auto}
+footer{background:var(--t);color:var(--y3);text-align:center;padding:48px var(--pad)}
+footer p{margin:0 auto 10px}
+footer a.btn{background:var(--y);color:var(--td);border-color:var(--y)}
+footer a.btn:hover{background:transparent;color:var(--y)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:820px){.hero,.lab,.check{grid-template-columns:1fr}.hero{min-height:auto}.panel{min-height:0}.art{max-width:320px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav>
+  <b>easy<span>landx</span></b>
+  <a class="btn" href="https://easylandx.github.io" target="_blank" rel="noopener">easylandx</a>
+</nav>
+
+<section>
+  <div class="wrap hero">
+    <div>
+      <h1>Landing pages and apps with a human heart.</h1>
+      <p>easylandx builds affordable, individually crafted landing pages, websites and apps for small businesses. No templates, no hustle-and-hack tricks. Just honest design that helps real people say yes.</p>
+      <div class="row">
+        <a class="btn" href="#lab">Explore the seven foundations</a>
+        <a class="btn ghost" href="#ready">Check your page</a>
+      </div>
+    </div>
+    <svg class="art" viewBox="0 0 500 500" role="img" aria-label="A sun with orbiting shapes, a sprout and a browser window">
+      <g class="spin"><circle cx="250" cy="250" r="215" fill="none" stroke="#0B7A8A" stroke-width="4" stroke-dasharray="3 16" stroke-linecap="round"/>
+        <circle cx="250" cy="35" r="20" fill="#0B7A8A"/><circle cx="465" cy="250" r="13" fill="#064B57"/><circle cx="95" cy="402" r="16" fill="#0B7A8A"/></g>
+      <g class="spin2"><circle cx="250" cy="250" r="165" fill="none" stroke="#064B57" stroke-width="3"/>
+        <rect x="236" y="70" width="28" height="28" rx="6" fill="#064B57"/><circle cx="85" cy="250" r="12" fill="#0B7A8A"/><circle cx="380" cy="380" r="10" fill="#0B7A8A"/></g>
+      <g class="pulse"><circle cx="250" cy="250" r="115" fill="#FFE184" stroke="#0B7A8A" stroke-width="6"/></g>
+      <g class="bob"><rect x="170" y="195" width="160" height="110" rx="14" fill="#FFC81E" stroke="#064B57" stroke-width="6"/>
+        <line x1="170" y1="222" x2="330" y2="222" stroke="#064B57" stroke-width="5"/>
+        <circle cx="188" cy="209" r="4" fill="#064B57"/><circle cx="202" cy="209" r="4" fill="#064B57"/>
+        <rect x="190" y="240" width="70" height="10" rx="5" fill="#0B7A8A"/><rect x="190" y="260" width="110" height="8" rx="4" fill="#064B57"/>
+        <rect x="190" y="276" width="46" height="16" rx="8" fill="#0B7A8A"/></g>
+      <g class="bob2"><path d="M395 140 q0 -34 28 -42 q4 30 -28 42z" fill="#0B7A8A"/><path d="M395 140 q0 -26 -26 -34 q-4 26 26 34z" fill="#064B57"/><line x1="395" y1="140" x2="395" y2="170" stroke="#064B57" stroke-width="5" stroke-linecap="round"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="what">
+  <div class="wrap">
+    <h2 class="rv">What we make</h2>
+    <p class="rv">Every project is built by hand around one real business and its real customers. Two things, done well.</p>
+    <div class="grid">
+      <div class="card rv">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="8" fill="#FFC81E" stroke="#064B57" stroke-width="4"/><line x1="6" y1="24" x2="58" y2="24" stroke="#064B57" stroke-width="4"/><rect x="14" y="32" width="24" height="5" rx="2.5" fill="#0B7A8A"/><rect x="14" y="42" width="36" height="4" rx="2" fill="#064B57"/></svg>
+        <h3>Landing pages and websites</h3>
+        <p>Conversion-focused pages with one clear job: a call, a message, a booking. Fast, clear and made to be found.</p>
+      </div>
+      <div class="card rv">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="4" width="28" height="56" rx="8" fill="#FFC81E" stroke="#064B57" stroke-width="4"/><circle cx="32" cy="50" r="3" fill="#0B7A8A"/><path d="M25 22 l7 -8 l7 8 m-7 -8 v22" fill="none" stroke="#0B7A8A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Apps and installable web apps</h3>
+        <p>Playful tools and installable apps that live on a phone's home screen and work in English and Spanish.</p>
+      </div>
+      <div class="card rv">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58 C8 40 6 18 22 12 C28 10 32 14 32 14 C32 14 36 10 42 12 C58 18 56 40 32 58z" fill="#FFC81E" stroke="#064B57" stroke-width="4" stroke-linejoin="round"/></svg>
+        <h3>Made for you, not stamped out</h3>
+        <p>Never a template or a drag-and-drop builder. Your colors, your voice, your customers, at a price a small business can say yes to.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band2" id="lab">
+  <div class="wrap">
+    <h2 class="rv">Seven foundations. One better way to build.</h2>
+    <p class="rv">Humanist thinking says happiness comes from facing reality, connecting with people and growing as you go. We built our way of working on the same seven foundations. Tap a number.</p>
+    <div class="lab">
+      <div class="orbit" id="orbit" role="tablist" aria-label="Seven foundations">
+        <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><g class="spin" style="transform-origin:200px 200px"><circle cx="200" cy="200" r="150" fill="none" stroke="#0B7A8A" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/></g></svg>
+        <div class="center" id="centerTxt">Be a happy human</div>
+      </div>
+      <div class="panel" id="panel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ready">
+  <div class="wrap">
+    <h2 class="rv">Is your page ready to be human?</h2>
+    <p class="rv">Check what is already true for your business. Each answer fills the sun.</p>
+    <div class="check">
+      <div class="ringbox">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="#FFE184" stroke="#064B57" stroke-opacity=".25" stroke-width="16"/><circle id="prog" cx="100" cy="100" r="86" fill="none" stroke="#0B7A8A" stroke-width="16" stroke-linecap="round" stroke-dasharray="540.4" stroke-dashoffset="540.4"/></svg>
+        <div class="pc" id="pc">0/7</div>
+      </div>
+      <div>
+        <div class="list" id="list"></div>
+        <div id="verdict">Start ticking. Be honest, that is the point.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band2">
+  <div class="wrap">
+    <h2 class="rv">How a project goes</h2>
+    <div class="two">
+      <div class="card rv"><h3>Listen</h3><p>We start with questions about your customers, not our taste. What do they need to do, and what stops them?</p></div>
+      <div class="card rv"><h3>Craft</h3><p>One focused page or app, written in plain words, built by hand and tested on a real phone.</p></div>
+      <div class="card rv"><h3>Launch and grow</h3><p>Go live fast. Then we read what people do and improve it, because no page is ever finished.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="wrap">
+    <h2 class="rv">Ready for a page that treats people well?</h2>
+    <p class="rv">See our portfolio and tell us about your business.</p>
+    <a class="btn" href="https://easylandx.github.io" target="_blank" rel="noopener" style="font-size:1.2rem;padding:16px 36px">Visit easylandx</a>
+  </div>
+</section>
+
+<footer>
+  <p class="sans" style="font-weight:900;font-size:1.2rem">easylandx</p>
+  <p>Inspired by <i>How to Be a Happy Human: Seven Humanist Foundations for a Better Life</i> by Andrew Copson.</p>
+  <a class="btn" href="https://easylandx.github.io" target="_blank" rel="noopener">easylandx</a>
+</footer>
+
+<script>
+var F=[
+{t:"Come to terms with death",m:"Life is finite, and that is what gives it value.",l:"Time is precious, so stop wasting it on trivial worries.",p:"Your visitor’s attention is finite too. Every page gets one clear goal, loads fast and never wastes a second of anyone’s day.",c:"Does my page respect my visitor’s time with one clear action?",i:'<path d="M20 8h44M20 72h44M24 8c0 24 16 24 16 32s-16 8-16 32M60 8c0 24-16 24-16 32s16 8 16 32" fill="none" stroke="#064B57" stroke-width="5" stroke-linecap="round"/><path d="M30 64c4-8 8-8 12-8s8 0 12 8z" fill="#0B7A8A"/>'},
+{t:"You are a child of Earth",m:"We are part of nature and of one another.",l:"Ground yourself in reality and keep a humble perspective.",p:"Grounded design: real photos, honest claims, lightweight code and real local details. If it is not true, it is not on the page.",c:"Is everything on my page real, honest and rooted in my actual business?",i:'<circle cx="42" cy="42" r="30" fill="#FFE184" stroke="#064B57" stroke-width="5"/><path d="M22 34c8-8 14 0 18-6s10 2 6 10-14 4-12 12-10 6-12-2 0-10 0-14z" fill="#0B7A8A"/>'},
+{t:"Treat others how they want to be treated",m:"Real kindness starts with listening.",l:"Go beyond the golden rule: ask what people actually need.",p:"We interview you and look at your customers. Then we add the doors they prefer, such as a WhatsApp button, a call button or a booking form.",c:"Do I offer the contact way my customers actually prefer?",i:'<path d="M42 66C14 48 12 26 28 20c8-3 14 4 14 4s6-7 14-4c16 6 14 28-14 46z" fill="#FFE184" stroke="#064B57" stroke-width="5" stroke-linejoin="round"/><circle cx="42" cy="38" r="6" fill="#0B7A8A"/>'},
+{t:"Think about how you think",m:"Intellectual humility beats dogma.",l:"Question your assumptions and welcome being wrong.",p:"We test headlines, buttons and layouts on real screens, welcome feedback and change course when the evidence says so, including when it is our own idea.",c:"Have I tested my page with real people and listened to what they said?",i:'<circle cx="42" cy="30" r="22" fill="#FFE184" stroke="#064B57" stroke-width="5"/><circle cx="42" cy="30" r="9" fill="none" stroke="#0B7A8A" stroke-width="5"/><circle cx="32" cy="62" r="6" fill="#0B7A8A"/><circle cx="24" cy="74" r="3.5" fill="#0B7A8A"/>'},
+{t:"Be a work in progress",m:"Perfection is a myth. Growth is the point.",l:"Allow mistakes, stay curious and keep learning.",p:"Launch early, then improve. Pages and apps are updated as your business grows, and installable apps refresh themselves.",c:"Am I ready to launch now and improve step by step?",i:'<path d="M42 74V40" stroke="#064B57" stroke-width="5" stroke-linecap="round"/><path d="M42 44C42 24 56 16 70 18 70 36 58 46 42 44z" fill="#0B7A8A"/><path d="M42 54C42 40 30 34 16 36 16 50 28 58 42 54z" fill="#FFE184" stroke="#064B57" stroke-width="4"/>'},
+{t:"Meaning comes in living",m:"Meaning is built through daily action, not found.",l:"Put purpose into ordinary routines, creativity and care.",p:"We make useful, joyful things: a page that fills a bakery’s week, an app someone opens every morning. Purpose shows up in the details.",c:"Does my page say why my business matters to the people it serves?",i:'<path d="M42 8l9 22 23 2-17 16 6 23-21-12-21 12 6-23L10 32l23-2z" fill="#FFE184" stroke="#064B57" stroke-width="5" stroke-linejoin="round"/><circle cx="42" cy="40" r="6" fill="#0B7A8A"/>'},
+{t:"You always have a choice",m:"Even with limits, we keep agency.",l:"Take responsibility and choose your response.",p:"A small budget is still a choice. You get custom work at an honest price, own what we build and decide what happens next.",c:"Do I own my page and feel in control of what it says and does?",i:'<path d="M42 74V44M42 44L16 20M42 44l26-24" fill="none" stroke="#064B57" stroke-width="5" stroke-linecap="round"/><path d="M8 28V12h16M60 12h16v16" fill="none" stroke="#0B7A8A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'}
+];
+var orbit=document.getElementById('orbit'),panel=document.getElementById('panel'),btns=[];
+F.forEach(function(f,i){
+  var a=(i/7)*Math.PI*2-Math.PI/2,b=document.createElement('button');
+  b.className='node';b.textContent=i+1;b.setAttribute('role','tab');b.setAttribute('aria-label',f.t);
+  b.style.left=(50+37.5*Math.cos(a))+'%';b.style.top=(50+37.5*Math.sin(a))+'%';
+  b.onclick=function(){show(i)};orbit.appendChild(b);btns.push(b);
+});
+function show(i){
+  var f=F[i];
+  btns.forEach(function(b,j){b.setAttribute('aria-selected',j===i)});
+  document.getElementById('centerTxt').textContent=f.t;
+  panel.classList.remove('swap');void panel.offsetWidth;panel.classList.add('swap');
+  panel.innerHTML='<svg class="ico" viewBox="0 0 84 84" aria-hidden="true">'+f.i+'</svg><span class="tag">Foundation '+(i+1)+' of 7</span><h3>'+f.t+'</h3><p style="font-size:1.15rem;font-weight:bold">'+f.m+'</p><dl><dt>The lesson</dt><dd>'+f.l+'</dd><dt>How easylandx builds with it</dt><dd>'+f.p+'</dd></dl>';
+}
+show(0);
+var list=document.getElementById('list');
+F.forEach(function(f,i){
+  var l=document.createElement('label');
+  l.innerHTML='<input type="checkbox"><span>'+f.c+'</span>';
+  l.firstChild.onchange=update;list.appendChild(l);
+});
+var msgs=["Start ticking. Be honest, that is the point.","A good start. Every page is a work in progress.","You are growing in the right direction.","Solid base. A few steps left.","More than half way. Your visitors will feel it.","Almost there. One more choice to make.","Nearly a complete human page.","A page with a human heart. Let’s build it."];
+function update(){
+  var n=list.querySelectorAll('input:checked').length;
+  document.getElementById('prog').style.strokeDashoffset=540.4*(1-n/7);
+  document.getElementById('pc').textContent=n+'/7';
+  document.getElementById('verdict').textContent=msgs[n];
+}
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
